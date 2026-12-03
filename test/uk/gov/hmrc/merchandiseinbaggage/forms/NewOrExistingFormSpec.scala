@@ -19,7 +19,7 @@ package uk.gov.hmrc.merchandiseinbaggage.forms
 import play.api.data.FormError
 import uk.gov.hmrc.merchandiseinbaggage.forms.NewOrExistingForm.form
 import uk.gov.hmrc.merchandiseinbaggage.forms.behaviours.OptionFieldBehaviours
-import uk.gov.hmrc.merchandiseinbaggage.model.api.{JourneyType, JourneyTypes}
+import uk.gov.hmrc.merchandiseinbaggage.model.api.JourneyType
 
 class NewOrExistingFormSpec extends OptionFieldBehaviours {
 
@@ -31,7 +31,7 @@ class NewOrExistingFormSpec extends OptionFieldBehaviours {
     behave like optionsField[JourneyType](
       form,
       fieldName,
-      validValues = JourneyTypes.values,
+      validValues = JourneyType.values,
       invalidError = FormError(fieldName, "error.invalid")
     )
 

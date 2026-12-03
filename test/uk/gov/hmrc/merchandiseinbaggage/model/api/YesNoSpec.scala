@@ -18,7 +18,7 @@ package uk.gov.hmrc.merchandiseinbaggage.model.api
 
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
-import play.api.libs.json.{JsError, JsString, JsSuccess, Json}
+import play.api.libs.json.{JsError, JsNumber, JsString, JsSuccess, Json}
 import uk.gov.hmrc.merchandiseinbaggage.model.api.YesNo.*
 
 class YesNoSpec extends AnyWordSpec with Matchers {
@@ -26,7 +26,12 @@ class YesNoSpec extends AnyWordSpec with Matchers {
   "YesNo Enum" should {
 
     "contain Yes and No values" in {
-      YesNo.values should contain allOf (Yes, No)
+      YesNo.values should contain theSameElementsInOrderAs Seq(Yes, No)
+    }
+
+    "have the correct message keys" in {
+      Yes.messageKey shouldBe "site.yes"
+      No.messageKey  shouldBe "site.no"
     }
 
     "correctly map from Boolean to YesNo" when {
@@ -36,6 +41,16 @@ class YesNoSpec extends AnyWordSpec with Matchers {
 
       "Boolean is false" in {
         YesNo.from(false) shouldBe No
+      }
+    }
+
+    "correctly map from YesNo to Boolean" when {
+      "value is Yes" in {
+        YesNo.to(Yes) shouldBe true
+      }
+
+      "value is No" in {
+        YesNo.to(No) shouldBe false
       }
     }
 
@@ -59,7 +74,11 @@ class YesNoSpec extends AnyWordSpec with Matchers {
       }
 
       "value is invalid" in {
-        JsString("Maybe").validate[YesNo] shouldBe a[JsError]
+        JsString("Maybe").validate[YesNo] shouldBe JsError("Invalid Yes No")
+      }
+
+      "value is not a string" in {
+        JsNumber(1).validate[YesNo] shouldBe JsError("Invalid Yes No")
       }
     }
 
@@ -73,8 +92,8 @@ class YesNoSpec extends AnyWordSpec with Matchers {
     }
 
     "return correct string representation" in {
-      Yes.entryName shouldBe "Yes"
-      No.entryName  shouldBe "No"
+      Yes.toString shouldBe "Yes"
+      No.toString  shouldBe "No"
     }
   }
 }

@@ -15,7 +15,7 @@
  *@
 
 @import uk.gov.hmrc.merchandiseinbaggage.views.html.{Layout, components}
-@import uk.gov.hmrc.merchandiseinbaggage.model.api.GoodsVatRates
+@import uk.gov.hmrc.merchandiseinbaggage.model.api.GoodsVatRate
 @import uk.gov.hmrc.merchandiseinbaggage.controllers.routes._
 @import uk.gov.hmrc.govukfrontend.views.html.components._
 @import uk.gov.hmrc.merchandiseinbaggage.model.api.DeclarationType
@@ -37,7 +37,7 @@ button: components.button
 @layout(pageTitle = Some(title(form, "goodsVatRate.title")), maybeBackButtonUrl = Some(backButtonUrl), maybeDeclarationType = Some(declarationType), isAssistedDigital = request.isAssistedDigital) {
     @formHelper(action = GoodsVatRateController.onSubmit(idx), Symbol("autoComplete") -> "off", Symbol("novalidate") -> "novalidate") {
 
-        @errorSummary(form.errors, GoodsVatRates.values.headOption.map(_.entryName))
+        @errorSummary(form.errors, GoodsVatRate.values.headOption.map(_.toString))
 
         @h1(messages("goodsVatRate.heading"), classes = Some("govuk-fieldset__legend govuk-fieldset__legend--xl"))
 
@@ -88,7 +88,7 @@ button: components.button
             legend = messages("goodsVatRate.legend", goodsCategory),
             legendAsHeading = false,
             classes = "govuk-fieldset__legend--s",
-            items = GoodsVatRates.options(form)
+            items = GoodsVatRate.options(form)
         )
 
         @button("site.continue", name = Some("continue"))

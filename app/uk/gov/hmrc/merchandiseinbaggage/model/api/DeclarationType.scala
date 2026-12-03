@@ -16,20 +16,24 @@
 
 package uk.gov.hmrc.merchandiseinbaggage.model.api
 
-import enumeratum.EnumEntry
-import play.api.libs.json.Format
+import play.api.libs.json.*
 
-import scala.collection.immutable
+enum DeclarationType {
+  case Import, Export
 
-sealed trait DeclarationType extends EnumEntry {
-  val messageKey = s"${DeclarationType.baseMessageKey}.${entryName.toLowerCase}"
+  def messageKey: String = s"${DeclarationType.baseMessageKey}.${toString.toLowerCase}"
 }
 
-object DeclarationType extends Enum[DeclarationType] {
-  override val baseMessageKey: String                        = "declarationType"
-  override val values: immutable.IndexedSeq[DeclarationType] = findValues
-  implicit val format: Format[DeclarationType]               = EnumFormat(DeclarationType)
+object DeclarationType {
+  val baseMessageKey: String = "declarationType"
 
-  case object Import extends DeclarationType
-  case object Export extends DeclarationType
+  implicit val format: Format[DeclarationType] = new Format[DeclarationType] {
+    def reads(json: JsValue): JsResult[DeclarationType] = json match {
+      case JsString("Import") => JsSuccess(Import)
+      case JsString("Export") => JsSuccess(Export)
+      case _                  => JsError("Invalid Declaration Type")
+    }
+
+    def writes(declarationType: DeclarationType): JsValue = JsString(declarationType.toString)
+  }
 }

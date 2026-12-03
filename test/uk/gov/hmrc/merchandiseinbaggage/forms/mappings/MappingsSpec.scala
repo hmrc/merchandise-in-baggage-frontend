@@ -18,26 +18,17 @@ package uk.gov.hmrc.merchandiseinbaggage.forms.mappings
 
 import play.api.data.format.Formats.localDateFormat
 import play.api.data.format.Formats.bigDecimalFormat
-import enumeratum.EnumEntry
 import org.scalatest.OptionValues
 import play.api.data.{FieldMapping, Form, FormError}
 import uk.gov.hmrc.merchandiseinbaggage.BaseSpec
-import uk.gov.hmrc.merchandiseinbaggage.forms.mappings.MappingsSpec.Foos.Bar
-import uk.gov.hmrc.merchandiseinbaggage.model.api.Enum
+import uk.gov.hmrc.merchandiseinbaggage.forms.mappings.MappingsSpec.Foo.Bar
 
 import java.time.LocalDate
-import scala.collection.immutable
 
 object MappingsSpec {
 
-  sealed trait Foo extends EnumEntry
-
-  object Foos extends Enum[Foo] {
-    override val baseMessageKey: String            = "foo"
-    override val values: immutable.IndexedSeq[Foo] = findValues
-
-    case object Bar extends Foo
-    case object Baz extends Foo
+  enum Foo {
+    case Bar, Baz
   }
 }
 
@@ -48,7 +39,7 @@ class MappingsSpec extends BaseSpec with OptionValues with Mappings {
   "enumerable" must {
 
     val testForm = Form(
-      "value" -> enumerator[Foo](Foos)
+      "value" -> enumerator[Foo](Foo.values)
     )
 
     "bind a valid option" in {

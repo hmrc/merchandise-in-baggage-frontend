@@ -18,14 +18,14 @@ package uk.gov.hmrc.merchandiseinbaggage.forms
 
 import play.api.data.Form
 import uk.gov.hmrc.merchandiseinbaggage.forms.mappings.Mappings
-import uk.gov.hmrc.merchandiseinbaggage.model.core.{ImportExportChoice, ImportExportChoices}
+import uk.gov.hmrc.merchandiseinbaggage.model.core.ImportExportChoice
 
 object ImportExportChoiceForm extends Mappings {
 
   val form: Form[ImportExportChoice] =
     Form(
       "value" -> enumerator[ImportExportChoice](
-        ImportExportChoices,
+        ImportExportChoice.values,
         "importExportChoice.error.required",
         "importExportChoice.error.required"
       )

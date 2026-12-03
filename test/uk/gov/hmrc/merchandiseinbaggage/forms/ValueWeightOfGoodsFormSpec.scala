@@ -20,7 +20,7 @@ import play.api.data.FormError
 import uk.gov.hmrc.merchandiseinbaggage.BaseSpecWithApplication
 import uk.gov.hmrc.merchandiseinbaggage.forms.ValueWeightOfGoodsForm.form
 import uk.gov.hmrc.merchandiseinbaggage.forms.behaviours.YesNoFieldBehaviours
-import uk.gov.hmrc.merchandiseinbaggage.model.api.GoodsDestinations.{GreatBritain, NorthernIreland}
+import uk.gov.hmrc.merchandiseinbaggage.model.api.GoodsDestination.{GreatBritain, NorthernIreland}
 
 class ValueWeightOfGoodsFormSpec extends BaseSpecWithApplication with YesNoFieldBehaviours {
 

@@ -29,7 +29,7 @@ class TotalCalculationResultSpec extends AnyWordSpec with Matchers {
           CalculationResult(
             ImportGoods(
               "sock",
-              GoodsVatRates.Twenty,
+              GoodsVatRate.Twenty,
               YesNoDontKnow.Yes,
               PurchaseDetails(
                 "10",

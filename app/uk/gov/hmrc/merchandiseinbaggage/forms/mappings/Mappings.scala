@@ -17,10 +17,9 @@
 package uk.gov.hmrc.merchandiseinbaggage.forms.mappings
 
 import java.time.LocalDate
-import enumeratum.EnumEntry
 import play.api.data.FieldMapping
 import play.api.data.Forms.of
-import uk.gov.hmrc.merchandiseinbaggage.model.api.{Enum, YesNo, YesNoDontKnow}
+import uk.gov.hmrc.merchandiseinbaggage.model.api.{YesNo, YesNoDontKnow}
 
 trait Mappings extends Formatters {
 
@@ -36,13 +35,13 @@ trait Mappings extends Formatters {
   protected def localDate(invalidKey: String): FieldMapping[LocalDate] = of(new LocalDateFormatter(invalidKey))
 
   protected def yesNo(requiredKey: String = requiredKey, invalidKey: String = "error.yesNo"): FieldMapping[YesNo] =
-    of(enumFormatter[YesNo](YesNo, requiredKey, invalidKey))
+    of(enumFormatter[YesNo](YesNo.values, requiredKey, invalidKey))
 
   protected def yesNoDontKnow(
     requiredKey: String = requiredKey,
     invalidKey: String = "error.yesNoDontKnow"
   ): FieldMapping[YesNoDontKnow] =
-    of(enumFormatter[YesNoDontKnow](YesNoDontKnow, requiredKey, invalidKey))
+    of(enumFormatter[YesNoDontKnow](YesNoDontKnow.values, requiredKey, invalidKey))
 
   protected def bigDecimal(
     requiredKey: String = requiredKey,
@@ -50,10 +49,10 @@ trait Mappings extends Formatters {
   ): FieldMapping[BigDecimal] =
     of(bigDecimalFormatter(requiredKey, nonNumericKey))
 
-  protected def enumerator[A <: EnumEntry](
-    enumerator: Enum[A],
+  protected def enumerator[A](
+    values: Array[A],
     requiredKey: String = requiredKey,
     invalidKey: String = "error.invalid"
   ): FieldMapping[A] =
-    of(enumFormatter[A](enumerator, requiredKey, invalidKey))
+    of(enumFormatter[A](values, requiredKey, invalidKey))
 }

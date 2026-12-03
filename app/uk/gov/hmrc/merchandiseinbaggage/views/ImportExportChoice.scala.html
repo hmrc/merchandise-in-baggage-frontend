@@ -33,13 +33,13 @@
 @layout(pageTitle = Some(title(form, "importExportChoice.title")), maybeBackButtonUrl = None, maybeDeclarationType = None, isAssistedDigital = request.isAssistedDigital) {
     @formHelper(action = ImportExportChoiceController.onSubmit, Symbol("autoComplete") -> "off", Symbol("novalidate") -> "novalidate") {
 
-        @errorSummary(form.errors, ImportExportChoices.values.headOption.map(_.entryName))
+        @errorSummary(form.errors, ImportExportChoice.values.headOption.map(_.toString))
 
         @inputRadio(
             form = form,
             legend = messages("importExportChoice.header"),
             legendAsHeading = true,
-            items = ImportExportChoices.options(form)
+            items = ImportExportChoice.options(form)
         )
 
         @button("site.continue", name = Some("continue"))

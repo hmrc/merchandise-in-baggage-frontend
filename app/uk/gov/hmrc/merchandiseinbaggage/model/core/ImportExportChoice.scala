@@ -16,20 +16,14 @@
 
 package uk.gov.hmrc.merchandiseinbaggage.model.core
 
-import enumeratum.EnumEntry
-import uk.gov.hmrc.merchandiseinbaggage.model.api.{Enum, EnumEntryRadioItemSupport, RadioSupport}
+import uk.gov.hmrc.merchandiseinbaggage.model.api.{EnumEntryRadioItemSupport, RadioSupport}
 
-import scala.collection.immutable
+enum ImportExportChoice extends EnumEntryRadioItemSupport {
+  case MakeImport, MakeExport, AddToExisting
 
-sealed trait ImportExportChoice extends EnumEntry with EnumEntryRadioItemSupport {
-  val messageKey = s"${ImportExportChoices.baseMessageKey}.$entryName"
+  def messageKey: String = s"${ImportExportChoice.baseMessageKey}.$this"
 }
 
-object ImportExportChoices extends Enum[ImportExportChoice] with RadioSupport[ImportExportChoice] {
-  override val baseMessageKey                                   = "importExportChoice"
-  override val values: immutable.IndexedSeq[ImportExportChoice] = findValues
-
-  case object MakeImport extends ImportExportChoice
-  case object MakeExport extends ImportExportChoice
-  case object AddToExisting extends ImportExportChoice
+object ImportExportChoice extends RadioSupport[ImportExportChoice] {
+  override val baseMessageKey: String = "importExportChoice"
 }

@@ -60,7 +60,7 @@ class GoodsDestinationControllerSpec extends DeclarationJourneyControllerSpec wi
         result must include(messages("goodsDestination.NorthernIreland"))
         result must include(messages("goodsDestination.GreatBritain"))
 
-        result must include(messages(s"service.name.${importOrExport.entryName}.a.href"))
+        result must include(messages(s"service.name.${importOrExport.toString}.a.href"))
       }
     }
 

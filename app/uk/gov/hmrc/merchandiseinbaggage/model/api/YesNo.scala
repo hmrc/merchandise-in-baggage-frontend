@@ -16,19 +16,26 @@
 
 package uk.gov.hmrc.merchandiseinbaggage.model.api
 
-import enumeratum.EnumEntry
-import play.api.libs.json.Format
+import play.api.libs.json.*
 
-import scala.collection.immutable
+enum YesNo {
+  case Yes, No
 
-sealed trait YesNo extends EnumEntry {
-  val messageKey = s"${YesNo.baseMessageKey}.${entryName.toLowerCase}"
+  def messageKey: String = s"${YesNo.baseMessageKey}.${toString.toLowerCase}"
 }
 
-object YesNo extends Enum[YesNo] {
-  override val baseMessageKey: String              = "site"
-  override val values: immutable.IndexedSeq[YesNo] = findValues
-  implicit val format: Format[YesNo]               = EnumFormat(YesNo)
+object YesNo {
+  val baseMessageKey: String = "site"
+
+  implicit val format: Format[YesNo] = new Format[YesNo] {
+    def reads(json: JsValue): JsResult[YesNo] = json match {
+      case JsString("Yes") => JsSuccess(Yes)
+      case JsString("No")  => JsSuccess(No)
+      case _               => JsError("Invalid Yes No")
+    }
+
+    def writes(yesNo: YesNo): JsValue = JsString(yesNo.toString)
+  }
 
   def from(bool: Boolean): YesNo = if (bool) Yes else No
 
@@ -36,9 +43,4 @@ object YesNo extends Enum[YesNo] {
     case Yes => true
     case No  => false
   }
-
-  case object Yes extends YesNo
-
-  case object No extends YesNo
-
 }

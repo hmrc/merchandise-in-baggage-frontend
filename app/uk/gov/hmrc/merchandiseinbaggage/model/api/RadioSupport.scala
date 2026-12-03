@@ -16,42 +16,18 @@
 
 package uk.gov.hmrc.merchandiseinbaggage.model.api
 
-import enumeratum.{EnumEntry, PlayEnum}
 import play.api.data.Form
 import play.api.i18n.Messages
-import play.api.libs.json.{Format, JsError, JsString, JsSuccess, Reads, Writes}
 import uk.gov.hmrc.govukfrontend.views.Aliases.Text
 import uk.gov.hmrc.govukfrontend.views.viewmodels.hint.Hint
 import uk.gov.hmrc.govukfrontend.views.viewmodels.radios.RadioItem
-import uk.gov.hmrc.merchandiseinbaggage.model.api
-
-trait Enum[A <: EnumEntry] extends PlayEnum[A] {
-  val baseMessageKey: String
-
-  def forCode(code: String): Option[A] = values.find(_.toString == code)
-
-}
-
-object EnumFormat {
-  def apply[T <: EnumEntry](e: api.Enum[T]): Format[T] =
-    Format(
-      Reads {
-        case JsString(value) =>
-          e.withNameOption(value)
-            .map(JsSuccess(_))
-            .getOrElse(JsError(s"Unknown ${e.getClass.getSimpleName} value: $value"))
-        case _               => JsError("Can only parse String")
-      },
-      Writes(v => JsString(v.entryName))
-    )
-}
 
 trait EnumEntryRadioItemSupport {
-  this: EnumEntry =>
 
-  protected val maybeHintMessageKey: Option[String] = None
+  protected def maybeHintMessageKey: Option[String] = None
 
-  def radioItem(form: Form[?], baseMessageKey: String)(implicit messages: Messages): RadioItem =
+  def radioItem(form: Form[?], baseMessageKey: String)(implicit messages: Messages): RadioItem = {
+    val entryName = this.toString
     RadioItem(
       id = Some(entryName),
       value = Some(entryName),
@@ -61,11 +37,15 @@ trait EnumEntryRadioItemSupport {
         Some(Hint(content = Text(messages(messageKey))))
       }
     )
+  }
 }
 
-trait RadioSupport[A <: EnumEntry & EnumEntryRadioItemSupport] {
-  this: api.Enum[A] =>
-  def options(form: Form[?])(implicit messages: Messages): Seq[RadioItem] = values.map { value =>
+trait RadioSupport[A <: EnumEntryRadioItemSupport] {
+  val baseMessageKey: String
+
+  def values: Array[A]
+
+  def options(form: Form[?])(implicit messages: Messages): Seq[RadioItem] = values.toSeq.map { value =>
     value.radioItem(form, baseMessageKey)(messages)
   }
 }

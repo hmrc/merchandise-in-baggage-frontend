@@ -19,7 +19,7 @@ package uk.gov.hmrc.merchandiseinbaggage.content
 import org.openqa.selenium.By
 import uk.gov.hmrc.merchandiseinbaggage.CoreTestData
 import uk.gov.hmrc.merchandiseinbaggage.model.api.JourneyOnFoot
-import uk.gov.hmrc.merchandiseinbaggage.model.api.JourneyTypes.Amend
+import uk.gov.hmrc.merchandiseinbaggage.model.api.JourneyType.Amend
 import uk.gov.hmrc.merchandiseinbaggage.smoketests.pages.PreviousDeclarationDetailsPage
 import uk.gov.hmrc.merchandiseinbaggage.stubs.MibBackendStub._
 

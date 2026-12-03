@@ -35,7 +35,7 @@ button: components.button
 @layout(pageTitle = Some(title(form, s"exciseAndRestrictedGoods.$declarationType.title")), maybeBackButtonUrl = Some(backButtonUrl), maybeDeclarationType = Some(declarationType), isAssistedDigital = request.isAssistedDigital) {
     @formHelper(action = ExciseAndRestrictedGoodsController.onSubmit, Symbol("autoComplete") -> "off", Symbol("novalidate") -> "novalidate") {
 
-        @errorSummary(form.errors, YesNo.values.headOption.map(_.entryName))
+        @errorSummary(form.errors, YesNo.values.headOption.map(_.toString))
 
         @h1(s"exciseAndRestrictedGoods.$declarationType.heading")
 
