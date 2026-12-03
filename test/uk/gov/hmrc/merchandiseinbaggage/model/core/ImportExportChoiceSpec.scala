@@ -49,7 +49,7 @@ class ImportExportChoiceSpec extends AnyWordSpec with Matchers {
     "build radio options without hints" in {
       val items = ImportExportChoice.options(Form(single("value" -> text)))
 
-      items.map(_.value)       shouldBe Seq(Some("MakeImport"), Some("MakeExport"), Some("AddToExisting"))
+      items.map(_.value)    shouldBe Seq(Some("MakeImport"), Some("MakeExport"), Some("AddToExisting"))
       items.flatMap(_.hint) shouldBe empty
     }
   }

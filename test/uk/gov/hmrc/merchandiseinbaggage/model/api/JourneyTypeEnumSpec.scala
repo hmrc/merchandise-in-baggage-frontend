@@ -76,7 +76,7 @@ class JourneyTypeEnumSpec extends AnyWordSpec with Matchers {
     "build radio options without hints" in {
       val items = JourneyType.options(Form(single("value" -> text)))
 
-      items.map(_.value)       shouldBe Seq(Some("New"), Some("Amend"))
+      items.map(_.value)    shouldBe Seq(Some("New"), Some("Amend"))
       items.flatMap(_.hint) shouldBe empty
     }
   }
