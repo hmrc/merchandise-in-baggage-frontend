@@ -16,31 +16,27 @@
 
 package uk.gov.hmrc.merchandiseinbaggage.model.api
 
-import enumeratum.EnumEntry
-import play.api.libs.json.Format
+import play.api.libs.json.*
 
-import scala.collection.immutable
+enum YesNoDontKnow extends EnumEntryRadioItemSupport {
+  case Yes, No, DontKnow
 
-sealed trait YesNoDontKnow extends EnumEntry with EnumEntryRadioItemSupport {
-  val messageKey = s"${YesNoDontKnow.baseMessageKey}.$entryName"
+  def messageKey: String = s"${YesNoDontKnow.baseMessageKey}.$this"
+
+  override protected def maybeHintMessageKey: Option[String] = Some(s"${YesNoDontKnow.baseMessageKey}.$this.hint")
 }
 
-object YesNoDontKnow extends Enum[YesNoDontKnow] with RadioSupport[YesNoDontKnow] {
-  implicit val format: Format[YesNoDontKnow] = EnumFormat(YesNoDontKnow)
+object YesNoDontKnow extends RadioSupport[YesNoDontKnow] {
+  override val baseMessageKey: String = "yesNoDontKnow"
 
-  override val baseMessageKey: String                      = "yesNoDontKnow"
-  override val values: immutable.IndexedSeq[YesNoDontKnow] = findValues
+  implicit val format: Format[YesNoDontKnow] = new Format[YesNoDontKnow] {
+    def reads(json: JsValue): JsResult[YesNoDontKnow] = json match {
+      case JsString("Yes")      => JsSuccess(Yes)
+      case JsString("No")       => JsSuccess(No)
+      case JsString("DontKnow") => JsSuccess(DontKnow)
+      case _                    => JsError("Invalid Yes No Dont Know")
+    }
 
-  case object Yes extends YesNoDontKnow {
-    override val maybeHintMessageKey: Option[String] = Some(s"$baseMessageKey.$entryName.hint")
+    def writes(yesNoDontKnow: YesNoDontKnow): JsValue = JsString(yesNoDontKnow.toString)
   }
-
-  case object No extends YesNoDontKnow {
-    override val maybeHintMessageKey: Option[String] = Some(s"$baseMessageKey.$entryName.hint")
-  }
-
-  case object DontKnow extends YesNoDontKnow {
-    override val maybeHintMessageKey: Option[String] = Some(s"$baseMessageKey.$entryName.hint")
-  }
-
 }

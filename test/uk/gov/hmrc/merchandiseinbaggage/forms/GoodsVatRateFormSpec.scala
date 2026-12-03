@@ -19,7 +19,7 @@ package uk.gov.hmrc.merchandiseinbaggage.forms
 import play.api.data.FormError
 import uk.gov.hmrc.merchandiseinbaggage.forms.GoodsVatRateForm.form
 import uk.gov.hmrc.merchandiseinbaggage.forms.behaviours.OptionFieldBehaviours
-import uk.gov.hmrc.merchandiseinbaggage.model.api.{GoodsVatRate, GoodsVatRates}
+import uk.gov.hmrc.merchandiseinbaggage.model.api.GoodsVatRate
 
 class GoodsVatRateFormSpec extends OptionFieldBehaviours {
 
@@ -31,7 +31,7 @@ class GoodsVatRateFormSpec extends OptionFieldBehaviours {
     behave like optionsField[GoodsVatRate](
       form,
       fieldName,
-      validValues = GoodsVatRates.values,
+      validValues = GoodsVatRate.values,
       invalidError = FormError(fieldName, "error.invalid")
     )
 

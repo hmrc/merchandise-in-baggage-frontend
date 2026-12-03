@@ -41,7 +41,7 @@ details: components.details
 @layout(pageTitle = Some(title(form, "goodsOrigin.title")), maybeBackButtonUrl = Some(backButtonUrl), maybeDeclarationType = Some(Import), isAssistedDigital = request.isAssistedDigital) {
     @formHelper(action = GoodsOriginController.onSubmit(idx), Symbol("autoComplete") -> "off", Symbol("novalidate") -> "novalidate") {
 
-        @errorSummary(form.errors, YesNoDontKnow.values.headOption.map(_.entryName))
+        @errorSummary(form.errors, YesNoDontKnow.values.headOption.map(_.toString))
 
         @inputRadio(
             form = form,

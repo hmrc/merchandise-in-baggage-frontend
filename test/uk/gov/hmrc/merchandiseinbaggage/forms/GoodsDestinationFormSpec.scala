@@ -20,7 +20,7 @@ import play.api.data.FormError
 import uk.gov.hmrc.merchandiseinbaggage.forms.GoodsDestinationForm.form
 import uk.gov.hmrc.merchandiseinbaggage.forms.behaviours.OptionFieldBehaviours
 import uk.gov.hmrc.merchandiseinbaggage.model.api.DeclarationType.{Export, Import}
-import uk.gov.hmrc.merchandiseinbaggage.model.api.{GoodsDestination, GoodsDestinations}
+import uk.gov.hmrc.merchandiseinbaggage.model.api.GoodsDestination
 
 class GoodsDestinationFormSpec extends OptionFieldBehaviours {
 
@@ -33,7 +33,7 @@ class GoodsDestinationFormSpec extends OptionFieldBehaviours {
     behave like optionsField[GoodsDestination](
       form(Import),
       fieldName,
-      validValues = GoodsDestinations.values,
+      validValues = GoodsDestination.values,
       invalidError = FormError(fieldName, "error.invalid")
     )
 

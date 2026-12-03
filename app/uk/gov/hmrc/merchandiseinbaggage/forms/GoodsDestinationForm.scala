@@ -19,13 +19,16 @@ package uk.gov.hmrc.merchandiseinbaggage.forms
 import play.api.data.Form
 import uk.gov.hmrc.merchandiseinbaggage.forms.mappings.Mappings
 import uk.gov.hmrc.merchandiseinbaggage.model.api.{DeclarationType, GoodsDestination}
-import uk.gov.hmrc.merchandiseinbaggage.model.api.GoodsDestinations
+import uk.gov.hmrc.merchandiseinbaggage.model.api.GoodsDestination
 
 object GoodsDestinationForm extends Mappings {
 
   def form(declarationType: DeclarationType): Form[GoodsDestination] =
     Form(
-      "value" -> enumerator[GoodsDestination](GoodsDestinations, s"goodsDestination.error.$declarationType.required")
+      "value" -> enumerator[GoodsDestination](
+        GoodsDestination.values,
+        s"goodsDestination.error.$declarationType.required"
+      )
     )
 
 }

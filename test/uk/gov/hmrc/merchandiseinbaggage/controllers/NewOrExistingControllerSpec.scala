@@ -54,7 +54,7 @@ class NewOrExistingControllerSpec extends DeclarationJourneyControllerSpec {
         status(eventualResult) mustBe OK
         result must include(messages(s"newOrExisting.title"))
         result must include(messages(s"newOrExisting.heading"))
-        result must include(messages(s"service.name.${importOrExport.entryName}.a.href"))
+        result must include(messages(s"service.name.${importOrExport.toString}.a.href"))
       }
     }
 

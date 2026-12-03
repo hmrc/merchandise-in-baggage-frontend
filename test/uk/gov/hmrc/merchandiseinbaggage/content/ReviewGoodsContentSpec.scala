@@ -20,7 +20,7 @@ import org.openqa.selenium.{By, WebElement}
 import org.scalatest.Assertion
 import uk.gov.hmrc.merchandiseinbaggage.CoreTestData
 import uk.gov.hmrc.merchandiseinbaggage.generators.PropertyBaseTables
-import uk.gov.hmrc.merchandiseinbaggage.model.api.JourneyTypes.{Amend, New}
+import uk.gov.hmrc.merchandiseinbaggage.model.api.JourneyType.{Amend, New}
 import uk.gov.hmrc.merchandiseinbaggage.model.api.calculation.{OverThreshold, WithinThreshold}
 import uk.gov.hmrc.merchandiseinbaggage.smoketests.pages.ReviewGoodsPage
 import uk.gov.hmrc.merchandiseinbaggage.stubs.MibBackendStub._

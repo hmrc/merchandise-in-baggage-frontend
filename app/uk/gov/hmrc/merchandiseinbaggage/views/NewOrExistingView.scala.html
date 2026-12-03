@@ -17,7 +17,7 @@
 @import uk.gov.hmrc.merchandiseinbaggage.views.html.{Layout, components}
 @import uk.gov.hmrc.merchandiseinbaggage.controllers.routes._
 @import uk.gov.hmrc.merchandiseinbaggage.model.api.DeclarationType
-@import uk.gov.hmrc.merchandiseinbaggage.model.api.JourneyTypes
+@import uk.gov.hmrc.merchandiseinbaggage.model.api.JourneyType
 @import uk.gov.hmrc.merchandiseinbaggage.controllers.DeclarationJourneyRequest
 
 @this(
@@ -33,13 +33,13 @@ button: components.button
 @layout(pageTitle = Some(title(form, "newOrExisting.title")), maybeBackButtonUrl = None, maybeDeclarationType = Some(declarationType), isAssistedDigital = request.isAssistedDigital) {
     @formHelper(action = NewOrExistingController.onSubmit, Symbol("autoComplete") -> "off", Symbol("novalidate") -> "novalidate") {
 
-        @errorSummary(form.errors, JourneyTypes.values.headOption.map(_.entryName))
+        @errorSummary(form.errors, JourneyType.values.headOption.map(_.toString))
 
         @inputRadio(
             form = form,
             legend = messages("newOrExisting.heading"),
             legendAsHeading = true,
-            items = JourneyTypes.options(form)
+            items = JourneyType.options(form)
         )
 
         @button("site.continue", name = Some("continue"))

@@ -19,7 +19,7 @@ package uk.gov.hmrc.merchandiseinbaggage.forms
 import play.api.data.FormError
 import uk.gov.hmrc.merchandiseinbaggage.forms.ImportExportChoiceForm.form
 import uk.gov.hmrc.merchandiseinbaggage.forms.behaviours.FieldBehaviours
-import uk.gov.hmrc.merchandiseinbaggage.model.core.ImportExportChoices
+import uk.gov.hmrc.merchandiseinbaggage.model.core.ImportExportChoice
 
 class ImportExportChoiceFormSpec extends FieldBehaviours {
 
@@ -37,7 +37,7 @@ class ImportExportChoiceFormSpec extends FieldBehaviours {
     )
 
     "bind all valid values" in {
-      ImportExportChoices.values.foreach { value =>
+      ImportExportChoice.values.foreach { value =>
         form.bind(Map(fieldName -> value.toString)).errors mustBe Seq.empty
       }
     }

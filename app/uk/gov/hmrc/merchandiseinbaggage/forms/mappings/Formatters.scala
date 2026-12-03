@@ -16,10 +16,8 @@
 
 package uk.gov.hmrc.merchandiseinbaggage.forms.mappings
 
-import enumeratum.EnumEntry
 import play.api.data.FormError
 import play.api.data.format.Formatter
-import uk.gov.hmrc.merchandiseinbaggage.model.api.Enum
 
 import scala.util.control.Exception.nonFatalCatch
 
@@ -103,8 +101,8 @@ trait Formatters {
         baseFormatter.unbind(key, value.toString)
     }
 
-  private[mappings] def enumFormatter[A <: EnumEntry](
-    enumerator: Enum[A],
+  private[mappings] def enumFormatter[A](
+    values: Array[A],
     requiredKey: String,
     invalidKey: String
   ): Formatter[A] =
@@ -114,7 +112,7 @@ trait Formatters {
 
       override def bind(key: String, data: Map[String, String]): Either[Seq[FormError], A] =
         baseFormatter.bind(key, data).flatMap { str =>
-          enumerator.forCode(str).map(Right.apply).getOrElse(Left(Seq(FormError(key, invalidKey))))
+          values.find(_.toString == str).map(Right.apply).getOrElse(Left(Seq(FormError(key, invalidKey))))
         }
 
       override def unbind(key: String, value: A): Map[String, String] =

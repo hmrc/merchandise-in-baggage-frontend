@@ -16,23 +16,24 @@
 
 package uk.gov.hmrc.merchandiseinbaggage.model.api
 
-import enumeratum.EnumEntry
-import play.api.libs.json.Format
+import play.api.libs.json.*
 
-import scala.collection.immutable
+enum JourneyType extends EnumEntryRadioItemSupport {
+  case New, Amend
 
-sealed trait JourneyType extends EnumEntry with EnumEntryRadioItemSupport {
-  val messageKey = s"${JourneyTypes.baseMessageKey}.$entryName"
+  def messageKey: String = s"${JourneyType.baseMessageKey}.$this"
 }
 
-object JourneyType {
-  implicit val format: Format[JourneyType] = EnumFormat(JourneyTypes)
-}
+object JourneyType extends RadioSupport[JourneyType] {
+  override val baseMessageKey: String = "journeyType"
 
-object JourneyTypes extends Enum[JourneyType] with RadioSupport[JourneyType] {
-  override val baseMessageKey                            = "journeyType"
-  override val values: immutable.IndexedSeq[JourneyType] = findValues
+  implicit val format: Format[JourneyType] = new Format[JourneyType] {
+    def reads(json: JsValue): JsResult[JourneyType] = json match {
+      case JsString("New")   => JsSuccess(New)
+      case JsString("Amend") => JsSuccess(Amend)
+      case _                 => JsError("Invalid Journey Type")
+    }
 
-  case object New extends JourneyType
-  case object Amend extends JourneyType
+    def writes(journeyType: JourneyType): JsValue = JsString(journeyType.toString)
+  }
 }

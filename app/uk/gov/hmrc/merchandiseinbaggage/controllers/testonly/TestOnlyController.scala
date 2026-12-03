@@ -27,7 +27,7 @@ import uk.gov.hmrc.merchandiseinbaggage.config.AppConfig
 import uk.gov.hmrc.merchandiseinbaggage.controllers.testonly.TestOnlyController.sampleDeclarationJourney
 import uk.gov.hmrc.merchandiseinbaggage.forms.testonly.DeclarationJourneyFormProvider
 import uk.gov.hmrc.merchandiseinbaggage.model.api.DeclarationType.{Export, Import}
-import uk.gov.hmrc.merchandiseinbaggage.model.api.GoodsDestinations.GreatBritain
+import uk.gov.hmrc.merchandiseinbaggage.model.api.GoodsDestination.GreatBritain
 import uk.gov.hmrc.merchandiseinbaggage.model.api.YesNo._
 import uk.gov.hmrc.merchandiseinbaggage.model.api._
 import uk.gov.hmrc.merchandiseinbaggage.model.api.addresslookup.{Address, AddressLookupCountry}
@@ -96,7 +96,7 @@ object TestOnlyController {
   val completedGoodsEntry: ImportGoodsEntry =
     ImportGoodsEntry(
       Some("wine"),
-      Some(GoodsVatRates.Twenty),
+      Some(GoodsVatRate.Twenty),
       Some(YesNoDontKnow.Yes),
       Some(PurchaseDetails("99.99", Currency("EUR", "title.euro_eur", Some("EUR"), List("Europe", "European"))))
     )
@@ -114,7 +114,7 @@ object TestOnlyController {
           completedGoodsEntry,
           ImportGoodsEntry(
             Some("cheese"),
-            Some(GoodsVatRates.Twenty),
+            Some(GoodsVatRate.Twenty),
             Some(YesNoDontKnow.Yes),
             Some(PurchaseDetails("199.99", Currency("EUR", "title.euro_eur", Some("EUR"), List("Europe", "European"))))
           )

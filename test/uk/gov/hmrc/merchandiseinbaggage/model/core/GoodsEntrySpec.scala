@@ -19,7 +19,7 @@ package uk.gov.hmrc.merchandiseinbaggage.model.core
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 import play.api.libs.json.{JsError, JsSuccess, Json}
-import uk.gov.hmrc.merchandiseinbaggage.model.api.GoodsVatRates.Twenty
+import uk.gov.hmrc.merchandiseinbaggage.model.api.GoodsVatRate.Twenty
 import uk.gov.hmrc.merchandiseinbaggage.model.api.{Country, Currency, PurchaseDetails, YesNoDontKnow}
 import uk.gov.hmrc.merchandiseinbaggage.stubs.PayApiStub.{completedExportGoods, completedImportGoods}
 
