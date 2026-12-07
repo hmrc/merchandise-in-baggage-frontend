@@ -63,7 +63,7 @@ class PaymentCalculationControllerSpec extends DeclarationJourneyControllerSpec 
           aSessionId,
           importOrExport,
           isAssistedDigital = false,
-          maybeGoodsDestination = Some(GoodsDestinations.GreatBritain),
+          maybeGoodsDestination = Some(GoodsDestination.GreatBritain),
           goodsEntries = completedGoodsEntries(importOrExport)
         )
 
@@ -100,7 +100,7 @@ class PaymentCalculationControllerSpec extends DeclarationJourneyControllerSpec 
             SessionId("123"),
             importOrExport,
             isAssistedDigital = false,
-            maybeGoodsDestination = Some(GoodsDestinations.GreatBritain),
+            maybeGoodsDestination = Some(GoodsDestination.GreatBritain),
             goodsEntries = overThresholdGoods(importOrExport)
           )
 

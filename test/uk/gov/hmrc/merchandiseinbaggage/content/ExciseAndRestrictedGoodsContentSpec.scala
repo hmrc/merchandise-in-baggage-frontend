@@ -18,7 +18,7 @@ package uk.gov.hmrc.merchandiseinbaggage.content
 
 import uk.gov.hmrc.merchandiseinbaggage.CoreTestData
 import uk.gov.hmrc.merchandiseinbaggage.model.api.DeclarationType.{Export, Import}
-import uk.gov.hmrc.merchandiseinbaggage.model.api.JourneyTypes.Amend
+import uk.gov.hmrc.merchandiseinbaggage.model.api.JourneyType.Amend
 import uk.gov.hmrc.merchandiseinbaggage.smoketests.pages.ExciseAndRestrictedGoodsPage
 
 class ExciseAndRestrictedGoodsContentSpec extends ExciseAndRestrictedGoodsPage with CoreTestData {

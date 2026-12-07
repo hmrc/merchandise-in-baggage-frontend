@@ -33,7 +33,7 @@ button: components.button
 @layout(pageTitle = Some(title(form, s"removeGoods.title", titleMessageArgs = Seq(goodsCategory))), maybeBackButtonUrl = Some(backButtonUrl), maybeDeclarationType = Some(declarationType), isAssistedDigital = request.isAssistedDigital) {
     @formHelper(action = RemoveGoodsController.onSubmit(idx), Symbol("autoComplete") -> "off", Symbol("novalidate") -> "novalidate") {
 
-        @errorSummary(form.errors, YesNo.values.headOption.map(_.entryName))
+        @errorSummary(form.errors, YesNo.values.headOption.map(_.toString))
 
         @inputYesNo(
             form = form,

@@ -16,25 +16,25 @@
 
 package uk.gov.hmrc.merchandiseinbaggage.model.api
 
-import enumeratum.EnumEntry
-import play.api.libs.json.Format
+import play.api.libs.json.*
 
-import scala.collection.immutable
-
-sealed trait GoodsVatRate extends EnumEntry with EnumEntryRadioItemSupport {
-  val value: Int
+enum GoodsVatRate(val value: Int) extends EnumEntryRadioItemSupport {
+  case Zero extends GoodsVatRate(0)
+  case Five extends GoodsVatRate(5)
+  case Twenty extends GoodsVatRate(20)
 }
 
-object GoodsVatRate {
-  implicit val format: Format[GoodsVatRate] = EnumFormat(GoodsVatRates)
-}
-
-object GoodsVatRates extends Enum[GoodsVatRate] with RadioSupport[GoodsVatRate] {
+object GoodsVatRate extends RadioSupport[GoodsVatRate] {
   override val baseMessageKey: String = "goodsVatRate"
 
-  override val values: immutable.IndexedSeq[GoodsVatRate] = findValues
+  implicit val format: Format[GoodsVatRate] = new Format[GoodsVatRate] {
+    def reads(json: JsValue): JsResult[GoodsVatRate] = json match {
+      case JsString("Zero")   => JsSuccess(Zero)
+      case JsString("Five")   => JsSuccess(Five)
+      case JsString("Twenty") => JsSuccess(Twenty)
+      case _                  => JsError("Invalid Goods Vat Rate")
+    }
 
-  case object Zero extends GoodsVatRate { override val value: Int = 0 }
-  case object Five extends GoodsVatRate { override val value: Int = 5 }
-  case object Twenty extends GoodsVatRate { override val value: Int = 20 }
+    def writes(goodsVatRate: GoodsVatRate): JsValue = JsString(goodsVatRate.toString)
+  }
 }

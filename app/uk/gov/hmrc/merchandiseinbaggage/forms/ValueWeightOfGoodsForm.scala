@@ -29,7 +29,7 @@ object ValueWeightOfGoodsForm extends Mappings {
     Form(
       "value" -> yesNo(
         Messages(
-          s"valueWeightOfGoods.${goodsDestination.entryName}.error.required",
+          s"valueWeightOfGoods.${goodsDestination.toString}.error.required",
           goodsDestination.threshold.formattedInPounds
         )
       )

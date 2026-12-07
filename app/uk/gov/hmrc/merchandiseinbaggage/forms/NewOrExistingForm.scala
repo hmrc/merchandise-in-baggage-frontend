@@ -18,13 +18,13 @@ package uk.gov.hmrc.merchandiseinbaggage.forms
 
 import play.api.data.Form
 import uk.gov.hmrc.merchandiseinbaggage.forms.mappings.Mappings
-import uk.gov.hmrc.merchandiseinbaggage.model.api.{JourneyType, JourneyTypes}
+import uk.gov.hmrc.merchandiseinbaggage.model.api.JourneyType
 
 object NewOrExistingForm extends Mappings {
 
   val form: Form[JourneyType] =
     Form(
-      "value" -> enumerator[JourneyType](JourneyTypes, "newOrExisting.error.required")
+      "value" -> enumerator[JourneyType](JourneyType.values, "newOrExisting.error.required")
     )
 
 }

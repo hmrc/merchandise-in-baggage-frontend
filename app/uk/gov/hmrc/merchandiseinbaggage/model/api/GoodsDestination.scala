@@ -16,29 +16,28 @@
 
 package uk.gov.hmrc.merchandiseinbaggage.model.api
 
-import enumeratum.EnumEntry
-import play.api.libs.json.Format
+import play.api.libs.json.*
 
-import scala.collection.immutable
+enum GoodsDestination(val threshold: AmountInPence) extends EnumEntryRadioItemSupport {
+  case NorthernIreland extends GoodsDestination(AmountInPence(87300))
+  case GreatBritain extends GoodsDestination(AmountInPence(250000))
 
-sealed trait GoodsDestination extends EnumEntry with EnumEntryRadioItemSupport {
-  def threshold: AmountInPence
-}
-
-object GoodsDestination {
-  implicit val format: Format[GoodsDestination] = EnumFormat(GoodsDestinations)
-}
-
-object GoodsDestinations extends Enum[GoodsDestination] with RadioSupport[GoodsDestination] {
-  override val baseMessageKey: String                         = "goodsDestination"
-  override val values: immutable.IndexedSeq[GoodsDestination] = findValues
-
-  case object NorthernIreland extends GoodsDestination {
-    override val threshold: AmountInPence = AmountInPence(87300)
+  override protected def maybeHintMessageKey: Option[String] = this match {
+    case GreatBritain    => Some(s"${GoodsDestination.baseMessageKey}.$this.hint")
+    case NorthernIreland => None
   }
+}
 
-  case object GreatBritain extends GoodsDestination {
-    override val threshold: AmountInPence            = AmountInPence(250000)
-    override val maybeHintMessageKey: Option[String] = Some(s"$baseMessageKey.$entryName.hint")
+object GoodsDestination extends RadioSupport[GoodsDestination] {
+  override val baseMessageKey: String = "goodsDestination"
+
+  implicit val format: Format[GoodsDestination] = new Format[GoodsDestination] {
+    def reads(json: JsValue): JsResult[GoodsDestination] = json match {
+      case JsString("NorthernIreland") => JsSuccess(NorthernIreland)
+      case JsString("GreatBritain")    => JsSuccess(GreatBritain)
+      case _                           => JsError("Invalid Goods Destination")
+    }
+
+    def writes(goodsDestination: GoodsDestination): JsValue = JsString(goodsDestination.toString)
   }
 }

@@ -55,12 +55,12 @@
         ))
     } else {
         @govukHeader(
-            serviceUrl =  Some(messages( s"service.name.${declarationType.fold("govuk")(_.entryName)}.a.href")),
+            serviceUrl =  Some(messages( s"service.name.${declarationType.fold("govuk")(_.toString)}.a.href")),
             serviceName = Some(messages("service.name")),
             isWelshTranslationAvailable = true,
             serviceNavigation = Some(ServiceNavigation(
                 serviceName = Some(messages("service.name")),
-                serviceUrl = Some(messages( s"service.name.${declarationType.fold("govuk")(_.entryName)}.a.href"))
+                serviceUrl = Some(messages( s"service.name.${declarationType.fold("govuk")(_.toString)}.a.href"))
             ).withLanguageToggle()),
         )
     }

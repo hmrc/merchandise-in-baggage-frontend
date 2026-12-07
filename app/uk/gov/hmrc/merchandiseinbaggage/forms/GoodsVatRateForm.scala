@@ -18,13 +18,13 @@ package uk.gov.hmrc.merchandiseinbaggage.forms
 
 import play.api.data.Form
 import uk.gov.hmrc.merchandiseinbaggage.forms.mappings.Mappings
-import uk.gov.hmrc.merchandiseinbaggage.model.api.{GoodsVatRate, GoodsVatRates}
+import uk.gov.hmrc.merchandiseinbaggage.model.api.GoodsVatRate
 
 object GoodsVatRateForm extends Mappings {
 
   val form: Form[GoodsVatRate] =
     Form(
-      "value" -> enumerator[GoodsVatRate](GoodsVatRates, "goodsVatRate.error.required")
+      "value" -> enumerator[GoodsVatRate](GoodsVatRate.values, "goodsVatRate.error.required")
     )
 
 }

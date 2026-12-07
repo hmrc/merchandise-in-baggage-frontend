@@ -22,7 +22,7 @@ import play.api.mvc.Result
 import play.api.test.Helpers.*
 import uk.gov.hmrc.merchandiseinbaggage.controllers.routes.*
 import uk.gov.hmrc.merchandiseinbaggage.model.core.DeclarationJourney
-import uk.gov.hmrc.merchandiseinbaggage.model.core.ImportExportChoices.{AddToExisting, MakeExport}
+import uk.gov.hmrc.merchandiseinbaggage.model.core.ImportExportChoice.{AddToExisting, MakeExport}
 import uk.gov.hmrc.merchandiseinbaggage.navigation.ImportExportChoiceRequest
 import uk.gov.hmrc.merchandiseinbaggage.views.html.{ImportExportChoice, PageNotFoundView}
 import uk.gov.hmrc.merchandiseinbaggage.wiremock.MockStrideAuth.*

@@ -20,7 +20,7 @@ import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 import play.api.libs.json.{JsError, JsString, JsSuccess, Json}
 import uk.gov.hmrc.merchandiseinbaggage.CoreTestData
-import uk.gov.hmrc.merchandiseinbaggage.model.api.{Amendment, DeclarationGoods, DeclarationId, GoodsDestinations}
+import uk.gov.hmrc.merchandiseinbaggage.model.api.{Amendment, DeclarationGoods, DeclarationId, GoodsDestination}
 
 import java.time.LocalDateTime
 
@@ -231,7 +231,7 @@ class CalculationAmendRequestSpec extends AnyWordSpec with Matchers with CoreTes
                 lang = "en"
               )
             ),
-            maybeGoodsDestination = Some(GoodsDestinations.GreatBritain),
+            maybeGoodsDestination = Some(GoodsDestination.GreatBritain),
             declarationId = DeclarationId("decl1")
           )
         )
@@ -242,7 +242,7 @@ class CalculationAmendRequestSpec extends AnyWordSpec with Matchers with CoreTes
     "support round-trip serialization/deserialization" in {
       val request = CalculationAmendRequest(
         amend = Some(aAmendment.copy(dateOfAmendment = timestamp)),
-        maybeGoodsDestination = Some(GoodsDestinations.GreatBritain),
+        maybeGoodsDestination = Some(GoodsDestination.GreatBritain),
         declarationId = DeclarationId("decl1")
       )
 
