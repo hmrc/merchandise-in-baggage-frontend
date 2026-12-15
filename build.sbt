@@ -5,6 +5,7 @@ import scala.collection.Seq
 
 ThisBuild / scalaVersion := "3.5.2"
 ThisBuild / majorVersion := 0
+ThisBuild / dependencyOverrides ++= AppDependencies.overrides
 
 lazy val microservice = Project("merchandise-in-baggage-frontend", file("."))
   .enablePlugins(PlayScala, SbtDistributablesPlugin)

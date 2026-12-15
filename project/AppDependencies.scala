@@ -3,6 +3,7 @@ import sbt.*
 object AppDependencies {
 
   private val bootstrapVersion = "10.10.0"
+  private lazy val logbackVersion       = "1.6.8"
 
   private val compile: Seq[ModuleID] = Seq(
     "uk.gov.hmrc"                %% "bootstrap-frontend-play-30" % bootstrapVersion,
@@ -20,6 +21,13 @@ object AppDependencies {
     "uk.gov.hmrc"       %% "bootstrap-test-play-30" % bootstrapVersion,
     "org.scalatestplus" %% "scalacheck-1-18"        % "3.2.19.0"
   ).map(_ % Test)
+
+  // Temporary overrides to address CVE-2026-104721.
+  // Remove once Play/Bootstrap includes patched Logback dependencies.
+  val overrides: Seq[ModuleID] = Seq(
+    "ch.qos.logback" % "logback-classic" % logbackVersion,
+    "ch.qos.logback" % "logback-core"    % logbackVersion
+  )
 
   def apply(): Seq[ModuleID] = compile ++ test
 
